@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Checkout — LUMA{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="section-head" style="margin-top:2.5rem;"><h2>Checkout</h2></div>
+
+    <div class="cart-layout">
+        <form method="post" action="{{ url_for('checkout') }}" class="form-card" style="max-width:none;">
+            <h3 style="font-family:var(--font-serif);font-size:1.3rem;margin-bottom:1.2rem;">Shipping details</h3>
+            <div class="form-grid">
+                <div class="field full">
+                    <label for="name">Full name</label>
+                    <input id="name" type="text" name="name" value="{{ form.name }}" required>
+                </div>
+                <div class="field full">
+                    <label for="phone">Phone</label>
+                    <input id="phone" type="tel" name="phone" value="{{ form.phone }}" required>
+                </div>
+                <div class="field full">
+                    <label for="address">Address</label>
+                    <input id="address" type="text" name="address" value="{{ form.address }}" placeholder="Street address" required>
+                </div>
+                <div class="field">
+                    <label for="city">City</label>
+                    <input id="city" type="text" name="city" value="{{ form.city }}" required>
+                </div>
+                <div class="field">
+                    <label for="zip">Postal / ZIP code</label>
+                    <input id="zip" type="text" name="zip" value="{{ form.zip }}" required>
+                </div>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-accent">Place order</button>
+                <a href="{{ url_for('cart') }}" class="btn btn-ghost">Back to bag</a>
+            </div>
+            <p class="hint" style="margin-top:1rem;">This is a demo checkout — no real payment is taken.</p>
+        </form>
+
+        <aside class="cart-summary">
+            <h3>Your order</h3>
+            {% for item in items %}
+            <div class="summary-row">
+                <span>{{ item.product['name'] }} × {{ item.qty }}</span>
+                <span>${{ '%.2f'|format(item.subtotal) }}</span>
+            </div>
+            {% endfor %}
+            <div class="summary-row" style="border-top:1px solid var(--line);margin-top:.5rem;padding-top:.8rem;">
+                <span>Subtotal</span><span>${{ '%.2f'|format(total) }}</span>
+            </div>
+            <div class="summary-row">
+                <span>Shipping</span><span>{{ 'Free' if shipping == 0 else '$%.2f'|format(shipping) }}</span>
+            </div>
+            <div class="summary-total">
+                <span>Total</span><span>${{ '%.2f'|format(grand_total) }}</span>
+            </div>
+        </aside>
+    </div>
+</div>
+{% endblock %}

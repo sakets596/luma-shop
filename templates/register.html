@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Create account — LUMA{% endblock %}
+
+{% block content %}
+<div class="container auth-wrap">
+    <div class="auth-card">
+        <h1>Create your account</h1>
+        <p class="muted">Join LUMA to check out faster and track your orders.</p>
+
+        <form method="post" action="{{ url_for('register') }}{% if request.args.get('next') %}?next={{ request.args.get('next') }}{% endif %}">
+            <div class="field">
+                <label for="name">Full name</label>
+                <input id="name" type="text" name="name" value="{{ name or '' }}" required autofocus>
+            </div>
+            <div class="field">
+                <label for="email">Email</label>
+                <input id="email" type="email" name="email" value="{{ email or '' }}" autocomplete="email" required>
+            </div>
+            <div class="field">
+                <label for="password">Password</label>
+                <input id="password" type="password" name="password" autocomplete="new-password" required>
+                <span class="hint">At least 6 characters.</span>
+            </div>
+            <div class="field">
+                <label for="confirm">Confirm password</label>
+                <input id="confirm" type="password" name="confirm" autocomplete="new-password" required>
+            </div>
+            <button type="submit" class="btn btn-accent btn-block" style="margin-top:.6rem;">Create account</button>
+        </form>
+
+        <p class="auth-alt">Already have an account?
+            <a href="{{ url_for('customer_login') }}{% if request.args.get('next') %}?next={{ request.args.get('next') }}{% endif %}">Sign in</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,81 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Products — LUMA Admin{% endblock %}
+
+{% block admin_content %}
+<div class="admin-head">
+    <h1>Products</h1>
+    <a href="{{ url_for('admin_product_new') }}" class="btn btn-accent">+ Add product</a>
+</div>
+
+<div class="stat-grid">
+    <div class="stat-card">
+        <div class="label">Total products</div>
+        <div class="value">{{ stats.count }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="label">Inventory value</div>
+        <div class="value">${{ '%.0f'|format(stats.value) }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="label">Out of stock</div>
+        <div class="value">{{ stats.out_of_stock }}</div>
+    </div>
+    <a class="stat-card stat-link" href="{{ url_for('admin_orders') }}">
+        <div class="label">Orders</div>
+        <div class="value">{{ stats.orders }}</div>
+    </a>
+    <div class="stat-card">
+        <div class="label">Revenue</div>
+        <div class="value">${{ '%.0f'|format(stats.revenue) }}</div>
+    </div>
+</div>
+
+{% if products %}
+<div class="table-wrap">
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th></th>
+                <th>Name</th>
+                <th class="mobile-hide">Category</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th class="mobile-hide">Status</th>
+                <th style="text-align:right;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in products %}
+            <tr>
+                <td><img src="{{ url_for('static', filename='uploads/' ~ p['image']) }}" alt=""></td>
+                <td><strong>{{ p['name'] }}</strong></td>
+                <td class="mobile-hide">{{ p['category'] }}</td>
+                <td>${{ '%.2f'|format(p['price']) }}</td>
+                <td>{{ p['stock'] }}</td>
+                <td class="mobile-hide">
+                    {% if p['stock'] == 0 %}<span class="pill pill-out">Out of stock</span>
+                    {% elif p['stock'] <= 5 %}<span class="pill pill-low">Low</span>
+                    {% else %}<span class="pill pill-ok">In stock</span>{% endif %}
+                </td>
+                <td>
+                    <div class="actions">
+                        <a href="{{ url_for('admin_product_edit', product_id=p['id']) }}" class="btn btn-ghost btn-sm">Edit</a>
+                        <form action="{{ url_for('admin_product_delete', product_id=p['id']) }}" method="post"
+                              onsubmit="return confirm('Delete “{{ p['name'] }}”? This cannot be undone.');">
+                            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="empty">
+    <h3>No products yet</h3>
+    <p>Add your first product to see it appear in the store.</p>
+    <a href="{{ url_for('admin_product_new') }}" class="btn btn-accent" style="margin-top:1rem;">+ Add product</a>
+</div>
+{% endif %}
+{% endblock %}

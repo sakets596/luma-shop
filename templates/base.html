@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}LUMA — Modern Clothing{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛍️</text></svg>">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="{{ url_for('index') }}" class="logo">LUMA<span>.</span></a>
+
+            <nav class="main-nav">
+                {% for cat in categories %}
+                    <a href="{{ url_for('index', category=cat) }}"
+                       class="{{ 'active' if active_category == cat else '' }}">{{ cat }}</a>
+                {% endfor %}
+            </nav>
+
+            <div class="header-actions">
+                <form class="search" action="{{ url_for('index') }}" method="get">
+                    <input type="search" name="q" placeholder="Search…" value="{{ query or '' }}">
+                </form>
+                <a href="{{ url_for('cart') }}" class="cart-link" aria-label="Shopping bag">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6">
+                        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+                        <path d="M3 6h18M16 10a4 4 0 0 1-8 0"/>
+                    </svg>
+                    {% if cart_count %}<span class="cart-badge">{{ cart_count }}</span>{% endif %}
+                </a>
+                {% if current_user.is_authenticated and current_user.is_admin %}
+                    <a href="{{ url_for('admin_dashboard') }}" class="btn btn-ghost btn-sm">Admin</a>
+                {% elif current_user.is_authenticated %}
+                    <a href="{{ url_for('account') }}" class="account-link" title="My account">{{ current_user.name.split()[0] }}</a>
+                    <a href="{{ url_for('customer_logout') }}" class="btn btn-ghost btn-sm">Sign out</a>
+                {% else %}
+                    <a href="{{ url_for('customer_login') }}" class="btn btn-ghost btn-sm">Sign in</a>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="container flash-wrap">
+                {% for category, message in messages %}
+                    <div class="flash flash-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div>
+                <a href="{{ url_for('index') }}" class="logo logo-light">LUMA<span>.</span></a>
+                <p class="muted">Considered clothing for everyday life.</p>
+            </div>
+            <div class="footer-links">
+                {% for cat in categories %}
+                    <a href="{{ url_for('index', category=cat) }}">{{ cat }}</a>
+                {% endfor %}
+            </div>
+            <div class="footer-meta">
+                <a href="{{ url_for('login') }}" class="muted">Admin sign in</a>
+                <p class="muted">© {{ year }} LUMA. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // auto-dismiss flash messages
+        setTimeout(() => {
+            document.querySelectorAll('.flash').forEach(el => {
+                el.style.transition = 'opacity .4s, transform .4s';
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(-6px)';
+                setTimeout(() => el.remove(), 400);
+            });
+        }, 4000);
+    </script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

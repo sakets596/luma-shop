@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}LUMA — Modern Clothing{% endblock %}
+
+{% block content %}
+{% if not active_category and not query %}
+<section class="hero">
+    <div class="container hero-inner">
+        <p class="eyebrow">New Season · 2026</p>
+        <h1>Wear something <em>worth</em> remembering.</h1>
+        <p>Thoughtfully designed clothing made from honest materials — built to last well beyond the season.</p>
+        <a href="#shop" class="btn btn-light">Shop the collection</a>
+    </div>
+</section>
+{% endif %}
+
+<section class="section" id="shop">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <h2>
+                    {% if query %}Results for “{{ query }}”
+                    {% elif active_category %}{{ active_category }}
+                    {% else %}The Collection{% endif %}
+                </h2>
+                <p class="sub">{{ products|length }} item{{ '' if products|length == 1 else 's' }}</p>
+            </div>
+            <div class="chip-row">
+                <a href="{{ url_for('index') }}" class="chip {{ 'active' if not active_category else '' }}">All</a>
+                {% for cat in categories %}
+                    <a href="{{ url_for('index', category=cat) }}"
+                       class="chip {{ 'active' if active_category == cat else '' }}">{{ cat }}</a>
+                {% endfor %}
+            </div>
+        </div>
+
+        {% if products %}
+        <div class="product-grid">
+            {% for p in products %}
+            <a href="{{ url_for('product_detail', product_id=p['id']) }}" class="card">
+                <div class="card-media">
+                    <img src="{{ url_for('static', filename='uploads/' ~ p['image']) }}" alt="{{ p['name'] }}" loading="lazy">
+                    <span class="card-tag">{{ p['category'] }}</span>
+                    {% if p['stock'] == 0 %}<div class="card-sold">Sold out</div>{% endif %}
+                </div>
+                <div class="card-body">
+                    <h3>{{ p['name'] }}</h3>
+                    <span class="price">${{ '%.2f'|format(p['price']) }}</span>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty">
+            <h3>Nothing here yet</h3>
+            <p>No products match. Try a different category or check back soon.</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

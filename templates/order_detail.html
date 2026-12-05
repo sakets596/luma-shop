@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Order #{{ order['id'] }} — LUMA{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width:760px;">
+    <div class="confirm-head">
+        <div class="confirm-check">✓</div>
+        <h1>Thank you for your order!</h1>
+        <p class="muted">Order <strong>#{{ order['id'] }}</strong> · placed {{ order['created_at'][:10] }}</p>
+        <span class="pill pill-ok" style="margin-top:.6rem;display:inline-block;">{{ order['status'] }}</span>
+    </div>
+
+    <div class="form-card" style="max-width:none;margin-top:2rem;">
+        <h3 style="font-family:var(--font-serif);font-size:1.2rem;margin-bottom:1rem;">Items</h3>
+        {% for item in items %}
+        <div class="summary-row">
+            <span>{{ item['product_name'] }} × {{ item['qty'] }}</span>
+            <span>${{ '%.2f'|format(item['price'] * item['qty']) }}</span>
+        </div>
+        {% endfor %}
+        <div class="summary-row" style="border-top:1px solid var(--line);margin-top:.5rem;padding-top:.8rem;">
+            <span>Shipping</span><span>{{ 'Free' if order['shipping'] == 0 else '$%.2f'|format(order['shipping']) }}</span>
+        </div>
+        <div class="summary-total"><span>Total paid</span><span>${{ '%.2f'|format(order['total']) }}</span></div>
+
+        <h3 style="font-family:var(--font-serif);font-size:1.2rem;margin:1.6rem 0 .6rem;">Shipping to</h3>
+        <p class="muted" style="line-height:1.7;">
+            {{ order['ship_name'] }}<br>
+            {{ order['ship_address'] }}, {{ order['ship_city'] }} {{ order['ship_zip'] }}<br>
+            {{ order['ship_phone'] }}
+        </p>
+    </div>
+
+    <div style="margin-top:1.6rem;display:flex;gap:.8rem;">
+        <a href="{{ url_for('account') }}" class="btn btn-primary">View my orders</a>
+        <a href="{{ url_for('index') }}" class="btn btn-ghost">Continue shopping</a>
+    </div>
+</div>
+{% endblock %}

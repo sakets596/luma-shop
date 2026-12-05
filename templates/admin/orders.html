@@ -1,0 +1,52 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Orders — LUMA Admin{% endblock %}
+
+{% block admin_content %}
+<div class="admin-head">
+    <h1>Orders</h1>
+</div>
+
+{% if orders %}
+<div class="table-wrap">
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>Order</th>
+                <th>Customer</th>
+                <th class="mobile-hide">Date</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th style="text-align:right;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for o in orders %}
+            <tr>
+                <td><strong>#{{ o['id'] }}</strong></td>
+                <td>
+                    {{ o['customer_name'] }}
+                    <div class="muted" style="font-size:.8rem;">{{ o['customer_email'] }}</div>
+                </td>
+                <td class="mobile-hide">{{ o['created_at'][:16].replace('T', ' ') }}</td>
+                <td>${{ '%.2f'|format(o['total']) }}</td>
+                <td>
+                    {% set s = o['status'] %}
+                    <span class="pill {{ 'pill-ok' if s in ['Delivered','Shipped'] else ('pill-out' if s == 'Cancelled' else 'pill-low') }}">{{ s }}</span>
+                </td>
+                <td>
+                    <div class="actions">
+                        <a href="{{ url_for('admin_order_detail', order_id=o['id']) }}" class="btn btn-ghost btn-sm">View</a>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="empty">
+    <h3>No orders yet</h3>
+    <p>Customer orders will appear here once they check out.</p>
+</div>
+{% endif %}
+{% endblock %}

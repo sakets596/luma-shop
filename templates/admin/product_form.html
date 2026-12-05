@@ -1,0 +1,82 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}{{ 'Edit' if product and product['id'] else 'New' }} product — LUMA Admin{% endblock %}
+
+{% block admin_content %}
+{% set is_edit = product and product['id'] %}
+<div class="admin-head">
+    <h1>{{ 'Edit product' if is_edit else 'New product' }}</h1>
+    <a href="{{ url_for('admin_dashboard') }}" class="btn btn-ghost btn-sm">← Back</a>
+</div>
+
+<form class="form-card" method="post" enctype="multipart/form-data"
+      action="{{ url_for('admin_product_edit', product_id=product['id']) if is_edit else url_for('admin_product_new') }}">
+    <div class="form-grid">
+        <div class="field full">
+            <label for="name">Product name</label>
+            <input id="name" type="text" name="name" value="{{ product['name'] if product else '' }}" required>
+        </div>
+
+        <div class="field full">
+            <label for="description">Description</label>
+            <textarea id="description" name="description" placeholder="Fabric, fit, care, story…" required>{{ product['description'] if product else '' }}</textarea>
+        </div>
+
+        <div class="field">
+            <label for="price">Price (USD)</label>
+            <input id="price" type="number" name="price" step="0.01" min="0"
+                   value="{{ product['price'] if product else '' }}" required>
+        </div>
+
+        <div class="field">
+            <label for="stock">Stock quantity</label>
+            <input id="stock" type="number" name="stock" min="0"
+                   value="{{ product['stock'] if product else '0' }}" required>
+        </div>
+
+        <div class="field full">
+            <label for="category">Category</label>
+            <select id="category" name="category" required>
+                <option value="" disabled {{ 'selected' if not product else '' }}>Choose a category…</option>
+                {% for cat in categories %}
+                    <option value="{{ cat }}" {{ 'selected' if product and product['category'] == cat else '' }}>{{ cat }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="field full">
+            <label for="image">Product photo</label>
+            <label class="image-drop" for="image">
+                <span id="drop-text">{{ 'Click to replace photo' if is_edit else 'Click to upload a photo (PNG, JPG, WEBP — max 8MB)' }}</span>
+                <input id="image" type="file" name="image" accept="image/*" hidden {{ '' if is_edit else 'required' }}>
+            </label>
+            <p class="hint">Portrait images (3:4) look best in the store grid.</p>
+            <div class="image-preview" id="preview">
+                {% if product and product['image'] %}
+                    <img src="{{ url_for('static', filename='uploads/' ~ product['image']) }}" alt="current">
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="btn btn-accent">{{ 'Save changes' if is_edit else 'Publish product' }}</button>
+        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-ghost">Cancel</a>
+    </div>
+</form>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const input = document.getElementById('image');
+    const preview = document.getElementById('preview');
+    const dropText = document.getElementById('drop-text');
+    input.addEventListener('change', () => {
+        const file = input.files[0];
+        if (!file) return;
+        dropText.textContent = file.name;
+        const reader = new FileReader();
+        reader.onload = e => preview.innerHTML = `<img src="${e.target.result}" alt="preview">`;
+        reader.readAsDataURL(file);
+    });
+</script>
+{% endblock %}

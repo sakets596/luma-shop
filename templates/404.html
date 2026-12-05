@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Not Found — LUMA{% endblock %}
+{% block content %}
+<div class="container notfound">
+    <h1>404</h1>
+    <p>We couldn't find the page you were looking for.</p>
+    <a href="{{ url_for('index') }}" class="btn btn-primary">Back to store</a>
+</div>
+{% endblock %}

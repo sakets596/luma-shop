@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Sign In — LUMA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="login-page">
+        <div>
+            <form class="login-card" method="post" action="{{ url_for('login') }}">
+                <span class="logo">LUMA<span style="color:var(--accent)">.</span></span>
+                <p class="subtitle">Admin Dashboard</p>
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% for category, message in messages %}
+                        <div class="flash flash-{{ category }}" style="margin-bottom:1rem;">{{ message }}</div>
+                    {% endfor %}
+                {% endwith %}
+
+                <div class="field">
+                    <label for="username">Username</label>
+                    <input id="username" type="text" name="username" autocomplete="username" required autofocus>
+                </div>
+                <div class="field">
+                    <label for="password">Password</label>
+                    <input id="password" type="password" name="password" autocomplete="current-password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block" style="margin-top:.5rem;">Sign in</button>
+                <p class="login-hint">Protected area. Authorized personnel only.</p>
+            </form>
+            <a href="{{ url_for('index') }}" class="back-home">← Back to store</a>
+        </div>
+    </div>
+</body>
+</html>

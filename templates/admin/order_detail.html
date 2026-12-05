@@ -1,0 +1,64 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Order #{{ order['id'] }} — LUMA Admin{% endblock %}
+
+{% block admin_content %}
+<div class="admin-head">
+    <h1>Order #{{ order['id'] }}</h1>
+    <a href="{{ url_for('admin_orders') }}" class="btn btn-ghost btn-sm">← All orders</a>
+</div>
+
+<div class="order-grid">
+    <div class="form-card" style="max-width:none;">
+        <h3 style="font-family:var(--font-serif);font-size:1.2rem;margin-bottom:1rem;">Items</h3>
+        <table class="admin-table" style="box-shadow:none;">
+            <thead>
+                <tr><th>Product</th><th>Price</th><th>Qty</th><th style="text-align:right;">Subtotal</th></tr>
+            </thead>
+            <tbody>
+                {% for item in items %}
+                <tr>
+                    <td>{{ item['product_name'] }}</td>
+                    <td>${{ '%.2f'|format(item['price']) }}</td>
+                    <td>{{ item['qty'] }}</td>
+                    <td style="text-align:right;">${{ '%.2f'|format(item['price'] * item['qty']) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <div class="summary-row" style="margin-top:1rem;">
+            <span>Shipping</span><span>{{ 'Free' if order['shipping'] == 0 else '$%.2f'|format(order['shipping']) }}</span>
+        </div>
+        <div class="summary-total"><span>Total</span><span>${{ '%.2f'|format(order['total']) }}</span></div>
+    </div>
+
+    <aside>
+        <div class="form-card" style="max-width:none;margin-bottom:1.2rem;">
+            <h3 style="font-family:var(--font-serif);font-size:1.1rem;margin-bottom:.8rem;">Status</h3>
+            <form method="post" action="{{ url_for('admin_order_status', order_id=order['id']) }}" style="display:flex;gap:.6rem;">
+                <select name="status" class="field" style="flex:1;padding:.6rem;border:1px solid var(--line);border-radius:10px;">
+                    {% for s in statuses %}
+                    <option value="{{ s }}" {{ 'selected' if order['status'] == s else '' }}>{{ s }}</option>
+                    {% endfor %}
+                </select>
+                <button type="submit" class="btn btn-accent btn-sm">Update</button>
+            </form>
+        </div>
+
+        <div class="form-card" style="max-width:none;">
+            <h3 style="font-family:var(--font-serif);font-size:1.1rem;margin-bottom:.8rem;">Customer</h3>
+            <p class="muted" style="line-height:1.8;">
+                <strong style="color:var(--ink);">{{ order['customer_name'] }}</strong><br>
+                {{ order['customer_email'] }}<br>
+                {{ order['ship_phone'] }}
+            </p>
+            <h3 style="font-family:var(--font-serif);font-size:1.1rem;margin:1.2rem 0 .6rem;">Ship to</h3>
+            <p class="muted" style="line-height:1.8;">
+                {{ order['ship_name'] }}<br>
+                {{ order['ship_address'] }}<br>
+                {{ order['ship_city'] }} {{ order['ship_zip'] }}
+            </p>
+            <p class="muted" style="margin-top:1rem;font-size:.82rem;">Placed {{ order['created_at'][:16].replace('T',' ') }}</p>
+        </div>
+    </aside>
+</div>
+{% endblock %}

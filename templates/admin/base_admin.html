@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Admin — LUMA{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="admin-shell">
+    <div class="admin-topbar">
+        <div class="container">
+            <span class="brand">LUMA<span>.</span> Admin</span>
+            <nav>
+                <a href="{{ url_for('admin_dashboard') }}">Products</a>
+                <a href="{{ url_for('admin_orders') }}">Orders</a>
+                <a href="{{ url_for('admin_product_new') }}">+ New</a>
+                <a href="{{ url_for('index') }}">View store</a>
+                <a href="{{ url_for('logout') }}" class="btn btn-light btn-sm">Sign out</a>
+            </nav>
+        </div>
+    </div>
+
+    <div class="admin-main">
+        <div class="container">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="flash-wrap" style="margin-bottom:1.5rem;">
+                        {% for category, message in messages %}
+                            <div class="flash flash-{{ category }}">{{ message }}</div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+            {% block admin_content %}{% endblock %}
+        </div>
+    </div>
+</div>
+<script>
+    setTimeout(() => document.querySelectorAll('.flash').forEach(el => el.remove()), 4500);
+</script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

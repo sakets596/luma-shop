@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}My account — LUMA{% endblock %}
+
+{% block content %}
+<div class="container" style="padding-top:2.5rem;">
+    <div class="section-head">
+        <div>
+            <h2>Hi, {{ current_user.name.split()[0] }}</h2>
+            <p class="sub">{{ current_user.email }}</p>
+        </div>
+        <a href="{{ url_for('index') }}" class="btn btn-ghost btn-sm">Continue shopping</a>
+    </div>
+
+    <h3 style="font-family:var(--font-serif);font-size:1.4rem;margin:1.5rem 0 1rem;">Your orders</h3>
+
+    {% if orders %}
+    <div class="table-wrap">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Order</th>
+                    <th class="mobile-hide">Date</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th style="text-align:right;"></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for o in orders %}
+                <tr>
+                    <td><strong>#{{ o['id'] }}</strong></td>
+                    <td class="mobile-hide">{{ o['created_at'][:10] }}</td>
+                    <td>${{ '%.2f'|format(o['total']) }}</td>
+                    <td>
+                        {% set s = o['status'] %}
+                        <span class="pill {{ 'pill-ok' if s in ['Delivered','Shipped'] else ('pill-out' if s == 'Cancelled' else 'pill-low') }}">{{ s }}</span>
+                    </td>
+                    <td style="text-align:right;">
+                        <a href="{{ url_for('order_confirmation', order_id=o['id']) }}" class="btn btn-ghost btn-sm">View</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty">
+        <h3>No orders yet</h3>
+        <p>When you place an order it'll show up here.</p>
+        <a href="{{ url_for('index') }}" class="btn btn-accent" style="margin-top:1rem;">Start shopping</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

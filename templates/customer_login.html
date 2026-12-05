@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Sign in — LUMA{% endblock %}
+
+{% block content %}
+<div class="container auth-wrap">
+    <div class="auth-card">
+        <h1>Welcome back</h1>
+        <p class="muted">Sign in to your LUMA account.</p>
+
+        <form method="post" action="{{ url_for('customer_login') }}{% if request.args.get('next') %}?next={{ request.args.get('next') }}{% endif %}">
+            <div class="field">
+                <label for="email">Email</label>
+                <input id="email" type="email" name="email" autocomplete="email" required autofocus>
+            </div>
+            <div class="field">
+                <label for="password">Password</label>
+                <input id="password" type="password" name="password" autocomplete="current-password" required>
+            </div>
+            <button type="submit" class="btn btn-accent btn-block" style="margin-top:.6rem;">Sign in</button>
+        </form>
+
+        <p class="auth-alt">New to LUMA?
+            <a href="{{ url_for('register') }}{% if request.args.get('next') %}?next={{ request.args.get('next') }}{% endif %}">Create an account</a>
+        </p>
+    </div>
+</div>
+{% endblock %}
