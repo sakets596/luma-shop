@@ -1,11 +1,11 @@
 {% extends "base.html" %}
-{% block title %}Sign in — LUMA{% endblock %}
+{% block title %}Sign in — Baisaa.co{% endblock %}
 
 {% block content %}
 <div class="container auth-wrap">
     <div class="auth-card">
         <h1>Welcome back</h1>
-        <p class="muted">Sign in to your LUMA account.</p>
+        <p class="muted">Sign in to your Baisaa.co account.</p>
 
         <form method="post" action="{{ url_for('customer_login') }}{% if request.args.get('next') %}?next={{ request.args.get('next') }}{% endif %}">
             <div class="field">
@@ -19,7 +19,7 @@
             <button type="submit" class="btn btn-accent btn-block" style="margin-top:.6rem;">Sign in</button>
         </form>
 
-        <p class="auth-alt">New to LUMA?
+        <p class="auth-alt">New to Baisaa.co?
             <a href="{{ url_for('register') }}{% if request.args.get('next') %}?next={{ request.args.get('next') }}{% endif %}">Create an account</a>
         </p>
     </div>

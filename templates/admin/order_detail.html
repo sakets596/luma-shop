@@ -1,5 +1,5 @@
 {% extends "admin/base_admin.html" %}
-{% block title %}Order #{{ order['id'] }} — LUMA Admin{% endblock %}
+{% block title %}Order #{{ order['id'] }} — Baisaa.co Admin{% endblock %}
 
 {% block admin_content %}
 <div class="admin-head">
@@ -18,17 +18,17 @@
                 {% for item in items %}
                 <tr>
                     <td>{{ item['product_name'] }}</td>
-                    <td>${{ '%.2f'|format(item['price']) }}</td>
+                    <td>{{ currency }}{{ '%.2f'|format(item['price']) }}</td>
                     <td>{{ item['qty'] }}</td>
-                    <td style="text-align:right;">${{ '%.2f'|format(item['price'] * item['qty']) }}</td>
+                    <td style="text-align:right;">{{ currency }}{{ '%.2f'|format(item['price'] * item['qty']) }}</td>
                 </tr>
                 {% endfor %}
             </tbody>
         </table>
         <div class="summary-row" style="margin-top:1rem;">
-            <span>Shipping</span><span>{{ 'Free' if order['shipping'] == 0 else '$%.2f'|format(order['shipping']) }}</span>
+            <span>Shipping</span><span>{{ 'Free' if order['shipping'] == 0 else currency ~ '%.2f'|format(order['shipping']) }}</span>
         </div>
-        <div class="summary-total"><span>Total</span><span>${{ '%.2f'|format(order['total']) }}</span></div>
+        <div class="summary-total"><span>Total</span><span>{{ currency }}{{ '%.2f'|format(order['total']) }}</span></div>
     </div>
 
     <aside>

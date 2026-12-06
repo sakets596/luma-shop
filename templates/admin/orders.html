@@ -1,5 +1,5 @@
 {% extends "admin/base_admin.html" %}
-{% block title %}Orders — LUMA Admin{% endblock %}
+{% block title %}Orders — Baisaa.co Admin{% endblock %}
 
 {% block admin_content %}
 <div class="admin-head">
@@ -28,7 +28,7 @@
                     <div class="muted" style="font-size:.8rem;">{{ o['customer_email'] }}</div>
                 </td>
                 <td class="mobile-hide">{{ o['created_at'][:16].replace('T', ' ') }}</td>
-                <td>${{ '%.2f'|format(o['total']) }}</td>
+                <td>{{ currency }}{{ '%.2f'|format(o['total']) }}</td>
                 <td>
                     {% set s = o['status'] %}
                     <span class="pill {{ 'pill-ok' if s in ['Delivered','Shipped'] else ('pill-out' if s == 'Cancelled' else 'pill-low') }}">{{ s }}</span>

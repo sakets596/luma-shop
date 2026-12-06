@@ -1,11 +1,11 @@
 {% extends "base.html" %}
-{% block title %}Create account — LUMA{% endblock %}
+{% block title %}Create account — Baisaa.co{% endblock %}
 
 {% block content %}
 <div class="container auth-wrap">
     <div class="auth-card">
         <h1>Create your account</h1>
-        <p class="muted">Join LUMA to check out faster and track your orders.</p>
+        <p class="muted">Join Baisaa.co to check out faster and track your orders.</p>
 
         <form method="post" action="{{ url_for('register') }}{% if request.args.get('next') %}?next={{ request.args.get('next') }}{% endif %}">
             <div class="field">

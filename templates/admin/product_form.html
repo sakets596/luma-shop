@@ -1,5 +1,5 @@
 {% extends "admin/base_admin.html" %}
-{% block title %}{{ 'Edit' if product and product['id'] else 'New' }} product — LUMA Admin{% endblock %}
+{% block title %}{{ 'Edit' if product and product['id'] else 'New' }} product — Baisaa.co Admin{% endblock %}
 
 {% block admin_content %}
 {% set is_edit = product and product['id'] %}
@@ -22,7 +22,7 @@
         </div>
 
         <div class="field">
-            <label for="price">Price (USD)</label>
+            <label for="price">Price ({{ currency }})</label>
             <input id="price" type="number" name="price" step="0.01" min="0"
                    value="{{ product['price'] if product else '' }}" required>
         </div>
@@ -33,13 +33,21 @@
                    value="{{ product['stock'] if product else '0' }}" required>
         </div>
 
-        <div class="field full">
+        <div class="field">
             <label for="category">Category</label>
             <select id="category" name="category" required>
                 <option value="" disabled {{ 'selected' if not product else '' }}>Choose a category…</option>
                 {% for cat in categories %}
                     <option value="{{ cat }}" {{ 'selected' if product and product['category'] == cat else '' }}>{{ cat }}</option>
                 {% endfor %}
+            </select>
+        </div>
+
+        <div class="field" id="subcategory-field" style="display:none;">
+            <label for="subcategory">Subcategory</label>
+            <select id="subcategory" name="subcategory"
+                    data-current="{{ product['subcategory'] if product and product['subcategory'] else '' }}">
+                <option value="">Choose a subcategory…</option>
             </select>
         </div>
 
@@ -67,6 +75,7 @@
 
 {% block scripts %}
 <script>
+    // ---- Image preview ----
     const input = document.getElementById('image');
     const preview = document.getElementById('preview');
     const dropText = document.getElementById('drop-text');
@@ -78,5 +87,33 @@
         reader.onload = e => preview.innerHTML = `<img src="${e.target.result}" alt="preview">`;
         reader.readAsDataURL(file);
     });
+
+    // ---- Dependent subcategory dropdown ----
+    const SUBCATEGORIES = {{ subcategories | tojson }};
+    const categorySel = document.getElementById('category');
+    const subField = document.getElementById('subcategory-field');
+    const subSel = document.getElementById('subcategory');
+    const current = subSel.getAttribute('data-current');
+
+    function refreshSubcategories() {
+        const subs = SUBCATEGORIES[categorySel.value] || [];
+        subSel.innerHTML = '<option value="">Choose a subcategory…</option>';
+        if (subs.length === 0) {
+            subField.style.display = 'none';
+            subSel.required = false;
+            return;
+        }
+        subs.forEach(s => {
+            const opt = document.createElement('option');
+            opt.value = s;
+            opt.textContent = s;
+            if (s === current) opt.selected = true;
+            subSel.appendChild(opt);
+        });
+        subField.style.display = '';
+        subSel.required = true;
+    }
+    categorySel.addEventListener('change', refreshSubcategories);
+    refreshSubcategories();  // run on load (handles edit mode)
 </script>
 {% endblock %}

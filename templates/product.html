@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}{{ product['name'] }} — LUMA{% endblock %}
+{% block title %}{{ product['name'] }} — Baisaa.co{% endblock %}
 
 {% block content %}
 <div class="container">
@@ -16,7 +16,7 @@
         <div class="pdp-info">
             <p class="cat">{{ product['category'] }}</p>
             <h1>{{ product['name'] }}</h1>
-            <p class="pdp-price">${{ '%.2f'|format(product['price']) }}</p>
+            <p class="pdp-price">{{ currency }}{{ '%.2f'|format(product['price']) }}</p>
             <p class="pdp-desc">{{ product['description'] }}</p>
 
             {% if product['stock'] > 0 %}
@@ -46,7 +46,7 @@
                 </div>
                 <div class="card-body">
                     <h3>{{ p['name'] }}</h3>
-                    <span class="price">${{ '%.2f'|format(p['price']) }}</span>
+                    <span class="price">{{ currency }}{{ '%.2f'|format(p['price']) }}</span>
                 </div>
             </a>
             {% endfor %}

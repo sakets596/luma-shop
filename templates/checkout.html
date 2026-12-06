@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Checkout — LUMA{% endblock %}
+{% block title %}Checkout — Baisaa.co{% endblock %}
 
 {% block content %}
 <div class="container">
@@ -42,17 +42,17 @@
             {% for item in items %}
             <div class="summary-row">
                 <span>{{ item.product['name'] }} × {{ item.qty }}</span>
-                <span>${{ '%.2f'|format(item.subtotal) }}</span>
+                <span>{{ currency }}{{ '%.2f'|format(item.subtotal) }}</span>
             </div>
             {% endfor %}
             <div class="summary-row" style="border-top:1px solid var(--line);margin-top:.5rem;padding-top:.8rem;">
-                <span>Subtotal</span><span>${{ '%.2f'|format(total) }}</span>
+                <span>Subtotal</span><span>{{ currency }}{{ '%.2f'|format(total) }}</span>
             </div>
             <div class="summary-row">
-                <span>Shipping</span><span>{{ 'Free' if shipping == 0 else '$%.2f'|format(shipping) }}</span>
+                <span>Shipping</span><span>{{ 'Free' if shipping == 0 else currency ~ '%.2f'|format(shipping) }}</span>
             </div>
             <div class="summary-total">
-                <span>Total</span><span>${{ '%.2f'|format(grand_total) }}</span>
+                <span>Total</span><span>{{ currency }}{{ '%.2f'|format(grand_total) }}</span>
             </div>
         </aside>
     </div>

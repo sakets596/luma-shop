@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}LUMA — Modern Clothing{% endblock %}</title>
+    <title>{% block title %}Baisaa.co — Sarees, Suits, Lehengas & Jewellery{% endblock %}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -13,7 +13,7 @@
 <body>
     <header class="site-header">
         <div class="container header-inner">
-            <a href="{{ url_for('index') }}" class="logo">LUMA<span>.</span></a>
+            <a href="{{ url_for('index') }}" class="logo">Baisaa<span>.co</span></a>
 
             <nav class="main-nav">
                 {% for cat in categories %}
@@ -62,17 +62,22 @@
     <footer class="site-footer">
         <div class="container footer-inner">
             <div>
-                <a href="{{ url_for('index') }}" class="logo logo-light">LUMA<span>.</span></a>
-                <p class="muted">Considered clothing for everyday life.</p>
+                <a href="{{ url_for('index') }}" class="logo logo-light">Baisaa<span>.co</span></a>
+                <p class="muted">Handpicked sarees, suits, lehengas & jewellery.</p>
             </div>
             <div class="footer-links">
                 {% for cat in categories %}
                     <a href="{{ url_for('index', category=cat) }}">{{ cat }}</a>
                 {% endfor %}
             </div>
+            <div class="footer-contact">
+                <h4>Registered office</h4>
+                <p class="muted">{{ store_office }}</p>
+                <p class="muted">Contact: <a href="tel:+91{{ store_phone }}">+91 {{ store_phone }}</a></p>
+            </div>
             <div class="footer-meta">
                 <a href="{{ url_for('login') }}" class="muted">Admin sign in</a>
-                <p class="muted">© {{ year }} LUMA. All rights reserved.</p>
+                <p class="muted">© {{ year }} {{ store_name }}. All rights reserved.</p>
             </div>
         </div>
     </footer>

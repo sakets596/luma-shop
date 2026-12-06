@@ -1,13 +1,13 @@
 {% extends "base.html" %}
-{% block title %}LUMA — Modern Clothing{% endblock %}
+{% block title %}{{ store_name }} — Sarees, Suits, Lehengas & Jewellery{% endblock %}
 
 {% block content %}
 {% if not active_category and not query %}
 <section class="hero">
     <div class="container hero-inner">
-        <p class="eyebrow">New Season · 2026</p>
-        <h1>Wear something <em>worth</em> remembering.</h1>
-        <p>Thoughtfully designed clothing made from honest materials — built to last well beyond the season.</p>
+        <p class="eyebrow">Festive Edit · 2026</p>
+        <h1>Drape yourself in <em>timeless</em> tradition.</h1>
+        <p>Handpicked sarees, suits, lehengas and jewellery — bandhani, leheriya and heritage craft for every celebration.</p>
         <a href="#shop" class="btn btn-light">Shop the collection</a>
     </div>
 </section>
@@ -19,6 +19,7 @@
             <div>
                 <h2>
                     {% if query %}Results for “{{ query }}”
+                    {% elif active_subcategory %}{{ active_category }} · {{ active_subcategory }}
                     {% elif active_category %}{{ active_category }}
                     {% else %}The Collection{% endif %}
                 </h2>
@@ -33,6 +34,17 @@
             </div>
         </div>
 
+        {% if active_category and subcategories.get(active_category) %}
+        <div class="chip-row" style="margin-top:-1rem;margin-bottom:2rem;">
+            <a href="{{ url_for('index', category=active_category) }}"
+               class="chip chip-sub {{ 'active' if not active_subcategory else '' }}">All {{ active_category }}</a>
+            {% for sub in subcategories.get(active_category) %}
+                <a href="{{ url_for('index', category=active_category, subcategory=sub) }}"
+                   class="chip chip-sub {{ 'active' if active_subcategory == sub else '' }}">{{ sub }}</a>
+            {% endfor %}
+        </div>
+        {% endif %}
+
         {% if products %}
         <div class="product-grid">
             {% for p in products %}
@@ -44,7 +56,7 @@
                 </div>
                 <div class="card-body">
                     <h3>{{ p['name'] }}</h3>
-                    <span class="price">${{ '%.2f'|format(p['price']) }}</span>
+                    <span class="price">{{ currency }}{{ '%.2f'|format(p['price']) }}</span>
                 </div>
             </a>
             {% endfor %}

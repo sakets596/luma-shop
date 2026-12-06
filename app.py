@@ -31,8 +31,20 @@ UPLOAD_DIR = os.path.join(BASE_DIR, "static", "uploads")
 ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg", "webp", "gif"}
 MAX_IMAGE_SIZE = (1200, 1600)  # downscale large uploads
 
-CATEGORIES = ["Men", "Women", "Kids", "Accessories"]
+CATEGORIES = ["Saaree", "Suits", "Lehenga", "Jewellery"]
+# Categories that have subcategories. Categories not listed here (Lehenga,
+# Jewellery) have none.
+SUBCATEGORIES = {
+    "Saaree": ["Daily wear", "Elegant", "Party/festive wear"],
+    "Suits": ["Daily wear", "Elegant", "Party/festive wear"],
+}
 ORDER_STATUSES = ["Pending", "Processing", "Shipped", "Delivered", "Cancelled"]
+
+# Currency and store details shown across the site.
+CURRENCY = "₹"
+STORE_NAME = "Baisaa.co"
+STORE_OFFICE = "Deep Vihar, Delhi"
+STORE_PHONE = "9870138628"
 
 app = Flask(__name__)
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dev-change-me-in-production")
@@ -90,6 +102,7 @@ def init_db():
             description TEXT NOT NULL,
             price REAL NOT NULL,
             category TEXT NOT NULL,
+            subcategory TEXT,
             image TEXT NOT NULL,
             stock INTEGER NOT NULL DEFAULT 0,
             created_at TEXT NOT NULL
@@ -121,6 +134,12 @@ def init_db():
         );
         """
     )
+
+    # Migration: add the subcategory column to older databases that predate it.
+    cols = [r["name"] for r in db.execute("PRAGMA table_info(product)")]
+    if "subcategory" not in cols:
+        db.execute("ALTER TABLE product ADD COLUMN subcategory TEXT")
+        db.commit()
 
     # Seed a default admin account if none exists.
     existing = db.execute("SELECT COUNT(*) AS c FROM admin").fetchone()["c"]
@@ -234,8 +253,8 @@ def save_image(file_storage):
     return fname
 
 
-SHIPPING_FEE = 6.0
-FREE_SHIPPING_THRESHOLD = 75.0
+SHIPPING_FEE = 99.0
+FREE_SHIPPING_THRESHOLD = 1999.0
 
 
 def cart_items():
@@ -263,6 +282,11 @@ def inject_globals():
     return {
         "cart_count": sum(cart.values()) if cart else 0,
         "categories": CATEGORIES,
+        "subcategories": SUBCATEGORIES,
+        "currency": CURRENCY,
+        "store_name": STORE_NAME,
+        "store_office": STORE_OFFICE,
+        "store_phone": STORE_PHONE,
         "year": datetime.now().year,
     }
 
@@ -274,6 +298,7 @@ def inject_globals():
 def index():
     db = get_db()
     category = request.args.get("category")
+    subcategory = request.args.get("subcategory")
     query = request.args.get("q", "").strip()
 
     sql = "SELECT * FROM product WHERE 1=1"
@@ -281,6 +306,9 @@ def index():
     if category and category in CATEGORIES:
         sql += " AND category = ?"
         params.append(category)
+        if subcategory and subcategory in SUBCATEGORIES.get(category, []):
+            sql += " AND subcategory = ?"
+            params.append(subcategory)
     if query:
         sql += " AND (name LIKE ? OR description LIKE ?)"
         params.extend([f"%{query}%", f"%{query}%"])
@@ -295,6 +323,7 @@ def index():
         products=products,
         featured=featured,
         active_category=category,
+        active_subcategory=subcategory,
         query=query,
     )
 
@@ -399,7 +428,7 @@ def register():
         db.commit()
         row = db.execute("SELECT * FROM customer WHERE id = ?", (cur.lastrowid,)).fetchone()
         login_user(Customer(row))
-        flash(f"Welcome to LUMA, {name.split()[0]}!", "success")
+        flash(f"Welcome to Baisaa.co, {name.split()[0]}!", "success")
         return redirect(request.args.get("next") or url_for("account"))
 
     return render_template("register.html")
@@ -650,6 +679,7 @@ def _save_product(product):
     name = request.form.get("name", "").strip()
     description = request.form.get("description", "").strip()
     category = request.form.get("category", "").strip()
+    subcategory = request.form.get("subcategory", "").strip()
     price_raw = request.form.get("price", "").strip()
     stock_raw = request.form.get("stock", "0").strip()
 
@@ -660,6 +690,15 @@ def _save_product(product):
         errors.append("Description is required.")
     if category not in CATEGORIES:
         errors.append("Please choose a valid category.")
+
+    # Subcategory handling: required for categories that have them, ignored (set
+    # to None) for those that don't.
+    valid_subs = SUBCATEGORIES.get(category, [])
+    if valid_subs:
+        if subcategory not in valid_subs:
+            errors.append(f"Please choose a subcategory for {category}.")
+    else:
+        subcategory = None
     try:
         price = round(float(price_raw), 2)
         if price < 0:
@@ -698,24 +737,24 @@ def _save_product(product):
         # re-render form preserving entered values
         preserved = {
             "name": name, "description": description, "category": category,
-            "price": price_raw, "stock": stock_raw,
+            "subcategory": subcategory, "price": price_raw, "stock": stock_raw,
             "image": image_name, "id": product["id"] if product else None,
         }
         return render_template("admin/product_form.html", product=preserved)
 
     if product is None:
         db.execute(
-            """INSERT INTO product (name, description, price, category, image, stock, created_at)
-               VALUES (?, ?, ?, ?, ?, ?, ?)""",
-            (name, description, price, category, image_name, stock,
+            """INSERT INTO product (name, description, price, category, subcategory, image, stock, created_at)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
+            (name, description, price, category, subcategory, image_name, stock,
              datetime.now().isoformat()),
         )
         flash(f"Product “{name}” published.", "success")
     else:
         db.execute(
-            """UPDATE product SET name=?, description=?, price=?, category=?, image=?, stock=?
+            """UPDATE product SET name=?, description=?, price=?, category=?, subcategory=?, image=?, stock=?
                WHERE id=?""",
-            (name, description, price, category, image_name, stock, product["id"]),
+            (name, description, price, category, subcategory, image_name, stock, product["id"]),
         )
         flash(f"Product “{name}” updated.", "success")
     db.commit()

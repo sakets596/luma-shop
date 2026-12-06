@@ -1,0 +1,209 @@
+[
+  {
+    "name": "Royal Blue Leheriya Saree",
+    "description": "Royal blue leheriya georgette saree with intricate gold floral embroidery along the pallu and border. Comes with a matching blouse piece. Perfect for weddings and festive evenings.",
+    "price": 2499.0,
+    "category": "Saaree",
+    "subcategory": "Party/festive wear",
+    "image": "bb584eadcb23a3114c3e47eb.jpg",
+    "stock": 8
+  },
+  {
+    "name": "Purple Bandhani Embroidered Saree",
+    "description": "Deep purple bandhani saree with elegant gold thread embroidery. Lightweight georgette drape that flatters every silhouette. Blouse piece included.",
+    "price": 1999.0,
+    "category": "Saaree",
+    "subcategory": "Party/festive wear",
+    "image": "ce06891e2a2e1373cb2010f9.jpg",
+    "stock": 10
+  },
+  {
+    "name": "Emerald Green Bandhani Saree",
+    "description": "Rich emerald green bandhani saree with a cream floral embroidered border. A graceful choice for pujas, family functions and daytime celebrations.",
+    "price": 1899.0,
+    "category": "Saaree",
+    "subcategory": "Elegant",
+    "image": "269a3e7a2e850f395d293aa1.jpg",
+    "stock": 7
+  },
+  {
+    "name": "Crimson Embellished Festive Saree",
+    "description": "Crimson red saree with all-over sequin and gota embellishment and a scalloped border. A show-stopping drape for receptions and sangeet nights.",
+    "price": 2799.0,
+    "category": "Saaree",
+    "subcategory": "Party/festive wear",
+    "image": "eca1dc710f311fdbcddd3c51.jpg",
+    "stock": 5
+  },
+  {
+    "name": "Blue Bandhani Gota Saree",
+    "description": "Classic blue bandhani saree finished with a shimmering gota-patti border. Soft georgette that is easy to carry all day.",
+    "price": 1599.0,
+    "category": "Saaree",
+    "subcategory": "Elegant",
+    "image": "01f5a15596160e8bb2d5074c.jpg",
+    "stock": 12
+  },
+  {
+    "name": "Purple Bandhani Georgette Saree",
+    "description": "Everyday purple bandhani saree in flowy georgette with a neat gota border and motif buttis. Light, comfortable and fuss-free.",
+    "price": 1199.0,
+    "category": "Saaree",
+    "subcategory": "Daily wear",
+    "image": "209a95dd28a4a86b89cd58ac.jpg",
+    "stock": 15
+  },
+  {
+    "name": "Royal Blue Bandhani Saree",
+    "description": "Vibrant royal blue bandhani saree with a gota border and a single embellished motif. A reliable everyday festive staple.",
+    "price": 1199.0,
+    "category": "Saaree",
+    "subcategory": "Daily wear",
+    "image": "8347eb6be1a605936f328ee5.jpg",
+    "stock": 15
+  },
+  {
+    "name": "Red Bandhani Floral Saree",
+    "description": "Red bandhani saree layered with multi-colour floral embroidery along the pallu and hem. Pairs beautifully with gold jewellery.",
+    "price": 2599.0,
+    "category": "Saaree",
+    "subcategory": "Party/festive wear",
+    "image": "0fad90c5a8d9143b6da0bc9c.jpg",
+    "stock": 6
+  },
+  {
+    "name": "Rust Orange Embroidered Saree",
+    "description": "Rust orange saree with dense cream thread embroidery and a scalloped border. A warm, regal look for festive gatherings.",
+    "price": 2899.0,
+    "category": "Saaree",
+    "subcategory": "Party/festive wear",
+    "image": "ce1cd0a76659c03773202c24.jpg",
+    "stock": 5
+  },
+  {
+    "name": "Purple Bandhani Gota Saree",
+    "description": "Elegant purple bandhani saree with a wide gota-patti border and mirror motifs. Festive yet comfortable for long celebrations.",
+    "price": 1799.0,
+    "category": "Saaree",
+    "subcategory": "Elegant",
+    "image": "9033b0cd401080767bf834f3.jpg",
+    "stock": 9
+  },
+  {
+    "name": "Green Bandhani Suit Set (Unstitched)",
+    "description": "Unstitched green bandhani suit set with gota-patti embroidery and a contrasting red dupatta. Includes top, bottom and dupatta fabric.",
+    "price": 1499.0,
+    "category": "Suits",
+    "subcategory": "Elegant",
+    "image": "80def918275fd8bfc1371ddc.jpg",
+    "stock": 8
+  },
+  {
+    "name": "Lemon Floral Printed Suit",
+    "description": "Soft lemon-yellow georgette suit with hand-painted floral print and delicate neckline embroidery. Comes with kurta, pant and dupatta.",
+    "price": 1399.0,
+    "category": "Suits",
+    "subcategory": "Daily wear",
+    "image": "8fec9180d999f2026e2639a3.jpg",
+    "stock": 12
+  },
+  {
+    "name": "Pastel Yellow Organza Suit",
+    "description": "Pastel yellow organza suit with painterly floral motifs and a sheer dupatta. Breezy and graceful for daytime occasions.",
+    "price": 1599.0,
+    "category": "Suits",
+    "subcategory": "Daily wear",
+    "image": "f2028df1b638c626c27d703f.jpg",
+    "stock": 10
+  },
+  {
+    "name": "Bottle Green Bandhani Lehenga",
+    "description": "Bottle green bandhani lehenga with gold embroidery and a contrasting red bandhani dupatta. A festive favourite for garba and weddings.",
+    "price": 3499.0,
+    "category": "Lehenga",
+    "subcategory": null,
+    "image": "047b9abc5776c328afcf42c0.jpg",
+    "stock": 5
+  },
+  {
+    "name": "Emerald Green Festive Lehenga",
+    "description": "Emerald green lehenga with mirror and floral embroidery, paired with a sheer red bandhani dupatta. Twirl-worthy and comfortable.",
+    "price": 3299.0,
+    "category": "Lehenga",
+    "subcategory": null,
+    "image": "02ea1b56038148ad7a3a0e26.jpg",
+    "stock": 6
+  },
+  {
+    "name": "Pink & Orange Bridal Lehenga",
+    "description": "Opulent pink and orange bridal lehenga with heavy zari, figurative motifs and an elephant border. A grand choice for the bride or close family.",
+    "price": 5999.0,
+    "category": "Lehenga",
+    "subcategory": null,
+    "image": "dba647ccbb629fd59a394dd9.jpg",
+    "stock": 3
+  },
+  {
+    "name": "Red & Ivory Rajwadi Lehenga",
+    "description": "Red and ivory Rajwadi lehenga with traditional procession motifs, gota-patti work and a richly woven red dupatta. Bridal heirloom craftsmanship.",
+    "price": 5499.0,
+    "category": "Lehenga",
+    "subcategory": null,
+    "image": "44a7b8002fe24c9c1f045b60.jpg",
+    "stock": 3
+  },
+  {
+    "name": "Ivory & Red Heritage Lehenga",
+    "description": "Ivory and red heritage lehenga with woven figures, elephants and gold zari, styled with a red embroidered dupatta. Statement bridal wear.",
+    "price": 5999.0,
+    "category": "Lehenga",
+    "subcategory": null,
+    "image": "ff5764d30ea70cbfa8e716e6.jpg",
+    "stock": 2
+  },
+  {
+    "name": "Ivory Red Rajwadi Lehenga",
+    "description": "Ivory and red Rajwadi lehenga with an intricate procession weave and a draped red dupatta. Timeless festive grandeur.",
+    "price": 5299.0,
+    "category": "Lehenga",
+    "subcategory": null,
+    "image": "825b46c57e8aca2e31518f94.jpg",
+    "stock": 3
+  },
+  {
+    "name": "Rose Pink Bridal Lehenga",
+    "description": "Rose pink bridal lehenga with peacock and figurative zari motifs and a banarasi-style dupatta. Romantic and regal.",
+    "price": 5799.0,
+    "category": "Lehenga",
+    "subcategory": null,
+    "image": "b171ae111ebb2e62a013b610.jpg",
+    "stock": 3
+  },
+  {
+    "name": "Pink Rajwadi Bridal Lehenga",
+    "description": "Pink Rajwadi bridal lehenga with dancing-figure motifs, gota work and a bandhani-weave dupatta. A festive showpiece.",
+    "price": 4999.0,
+    "category": "Lehenga",
+    "subcategory": null,
+    "image": "605fdcb8638687540fc779b9.jpg",
+    "stock": 4
+  },
+  {
+    "name": "Orange & Pink Bridal Lehenga",
+    "description": "Vibrant orange and pink bridal lehenga with elephant and procession borders, heavy zari and a pink bandhani dupatta.",
+    "price": 4799.0,
+    "category": "Lehenga",
+    "subcategory": null,
+    "image": "2ed09871e954cb0caafe7e01.jpg",
+    "stock": 4
+  },
+  {
+    "name": "Gold-Plated Long Chain Necklace",
+    "description": "Delicate gold-plated long chain with beaded detailing. A versatile layering piece that complements sarees and suits alike.",
+    "price": 899.0,
+    "category": "Jewellery",
+    "subcategory": null,
+    "image": "ed4ea73a7a19c29984a70909.jpg",
+    "stock": 20
+  }
+]

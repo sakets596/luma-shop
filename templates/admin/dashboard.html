@@ -1,5 +1,5 @@
 {% extends "admin/base_admin.html" %}
-{% block title %}Products — LUMA Admin{% endblock %}
+{% block title %}Products — Baisaa.co Admin{% endblock %}
 
 {% block admin_content %}
 <div class="admin-head">
@@ -14,7 +14,7 @@
     </div>
     <div class="stat-card">
         <div class="label">Inventory value</div>
-        <div class="value">${{ '%.0f'|format(stats.value) }}</div>
+        <div class="value">{{ currency }}{{ '%.0f'|format(stats.value) }}</div>
     </div>
     <div class="stat-card">
         <div class="label">Out of stock</div>
@@ -26,7 +26,7 @@
     </a>
     <div class="stat-card">
         <div class="label">Revenue</div>
-        <div class="value">${{ '%.0f'|format(stats.revenue) }}</div>
+        <div class="value">{{ currency }}{{ '%.0f'|format(stats.revenue) }}</div>
     </div>
 </div>
 
@@ -50,7 +50,7 @@
                 <td><img src="{{ url_for('static', filename='uploads/' ~ p['image']) }}" alt=""></td>
                 <td><strong>{{ p['name'] }}</strong></td>
                 <td class="mobile-hide">{{ p['category'] }}</td>
-                <td>${{ '%.2f'|format(p['price']) }}</td>
+                <td>{{ currency }}{{ '%.2f'|format(p['price']) }}</td>
                 <td>{{ p['stock'] }}</td>
                 <td class="mobile-hide">
                     {% if p['stock'] == 0 %}<span class="pill pill-out">Out of stock</span>

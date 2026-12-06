@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Your Bag — LUMA{% endblock %}
+{% block title %}Your Bag — Baisaa.co{% endblock %}
 
 {% block content %}
 <div class="container">
@@ -18,14 +18,14 @@
                 </a>
                 <div>
                     <h4>{{ p['name'] }}</h4>
-                    <p class="muted">{{ p['category'] }} · ${{ '%.2f'|format(p['price']) }} each</p>
+                    <p class="muted">{{ p['category'] }} · {{ currency }}{{ '%.2f'|format(p['price']) }} each</p>
                     <form class="cart-qty" action="{{ url_for('cart_update', product_id=p['id']) }}" method="post">
                         <input type="number" name="qty" value="{{ item.qty }}" min="0">
                         <button type="submit" class="link-btn">Update</button>
                     </form>
                 </div>
                 <div style="text-align:right;">
-                    <strong>${{ '%.2f'|format(item.subtotal) }}</strong>
+                    <strong>{{ currency }}{{ '%.2f'|format(item.subtotal) }}</strong>
                     <form action="{{ url_for('cart_remove', product_id=p['id']) }}" method="post">
                         <button type="submit" class="link-btn">Remove</button>
                     </form>
@@ -36,17 +36,17 @@
 
         <aside class="cart-summary">
             <h3>Summary</h3>
-            <div class="summary-row"><span>Subtotal</span><span>${{ '%.2f'|format(total) }}</span></div>
-            <div class="summary-row"><span>Shipping</span><span>{{ 'Free' if total >= 75 else '$6.00' }}</span></div>
+            <div class="summary-row"><span>Subtotal</span><span>{{ currency }}{{ '%.2f'|format(total) }}</span></div>
+            <div class="summary-row"><span>Shipping</span><span>{{ 'Free' if total >= 1999 else currency ~ '99.00' }}</span></div>
             <div class="summary-total">
                 <span>Total</span>
-                <span>${{ '%.2f'|format(total if total >= 75 else total + 6) }}</span>
+                <span>{{ currency }}{{ '%.2f'|format(total if total >= 1999 else total + 99) }}</span>
             </div>
             <a href="{{ url_for('checkout') }}" class="btn btn-accent btn-block" style="margin-top:1.2rem;">
                 Proceed to checkout
             </a>
             <a href="{{ url_for('index') }}" class="btn btn-ghost btn-block" style="margin-top:.6rem;">Continue shopping</a>
-            {% if total < 75 %}<p class="muted" style="margin-top:1rem;text-align:center;">Add ${{ '%.2f'|format(75 - total) }} more for free shipping</p>{% endif %}
+            {% if total < 1999 %}<p class="muted" style="margin-top:1rem;text-align:center;">Add {{ currency }}{{ '%.2f'|format(1999 - total) }} more for free shipping</p>{% endif %}
         </aside>
     </div>
     {% else %}

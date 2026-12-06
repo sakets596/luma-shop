@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}My account — LUMA{% endblock %}
+{% block title %}My account — Baisaa.co{% endblock %}
 
 {% block content %}
 <div class="container" style="padding-top:2.5rem;">
@@ -30,7 +30,7 @@
                 <tr>
                     <td><strong>#{{ o['id'] }}</strong></td>
                     <td class="mobile-hide">{{ o['created_at'][:10] }}</td>
-                    <td>${{ '%.2f'|format(o['total']) }}</td>
+                    <td>{{ currency }}{{ '%.2f'|format(o['total']) }}</td>
                     <td>
                         {% set s = o['status'] %}
                         <span class="pill {{ 'pill-ok' if s in ['Delivered','Shipped'] else ('pill-out' if s == 'Cancelled' else 'pill-low') }}">{{ s }}</span>
